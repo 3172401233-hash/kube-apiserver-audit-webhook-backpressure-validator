@@ -1,0 +1,19 @@
+[project]
+name = "kube-apiserver-audit-webhook-backpressure-validator"
+version = "0.1.0"
+description = "Correct audit correlation, generation fencing and bounded backpressure for kube-apiserver audit webhooks"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = []
+
+[project.scripts]
+audit-webhook-chaos = "audit_webhook_guard.cli:chaos_main"
+audit-webhook-bench = "audit_webhook_guard.cli:benchmark_main"
+audit-webhook-verify = "audit_webhook_guard.cli:verify_main"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.unittest]
+start-dir = "tests"
